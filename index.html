@@ -147,6 +147,77 @@ footer a:hover{color:var(--cream)}
   .btn{width:232px;height:120px;background-size:232px 120px;font-size:14.5px}
   .btn.plain{height:102px;background-size:232px 102px}
 }
+
+/* hero scene: real game trees, swaying, in three depths */
+.hero{z-index:0;overflow:hidden}
+.scene{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.scene .ly{position:absolute;left:0;right:0;bottom:0;height:0;will-change:transform}
+.scene .ly.a{filter:brightness(.2) saturate(.6)}
+.scene .ly.b{filter:brightness(.34) saturate(.7)}
+.scene .ly.m{filter:brightness(.55) saturate(.85)}
+.scene .ly.f{filter:brightness(.8);bottom:-70px}
+.scene .ly.m{bottom:-60px}
+.scene .ly.h{filter:brightness(.62)}
+.sway{position:absolute;bottom:var(--b,0px);left:calc(50% + var(--x));width:var(--w);height:var(--h);background-repeat:no-repeat;background-size:calc(var(--w)*4) auto}
+.sway.flip{transform:scaleX(-1)}
+.scene{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 230px),rgba(0,0,0,.55) calc(100% - 110px),transparent calc(100% - 8px));mask-image:linear-gradient(180deg,#000 calc(100% - 230px),rgba(0,0,0,.55) calc(100% - 110px),transparent calc(100% - 8px))}
+.scene .mo{display:none}
+@media (max-width:900px){.scene .de{display:none}.scene .mo{display:block}}
+
+/* the journey: a picture that stays while the steps scroll past */
+.journey{display:grid;grid-template-columns:1.25fr 1fr;gap:46px;align-items:start}
+.jstage{position:sticky;top:calc(50vh - 22vw*9/16 - 10px);border-radius:6px;overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:0 0 0 2px var(--bronze),0 0 0 4px #000,0 10px 30px rgba(0,0,0,.6)}
+.jstage img{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s,transform 1.4s}
+.jstage img.on{opacity:1;transform:none}
+.jsteps .step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding:10px 0;opacity:.35;transition:opacity .5s}
+.jsteps .step.on{opacity:1}
+.jsteps .step:last-child{min-height:50vh}
+.step .num{font-family:Cinzel,serif;font-weight:700;font-size:15px;letter-spacing:.3em;color:var(--gold2);display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.step .num::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--bronze),transparent)}
+.step h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:10px}
+.step p{margin:0;color:var(--ink)}
+.step .simg{display:none}
+@media (max-width:900px){
+  .journey{display:block}
+  .jstage{display:none}
+  .jsteps .step{min-height:0;opacity:1;padding:0 0 38px}
+  .step .simg{display:block;width:100%;border-radius:6px;margin-bottom:16px;box-shadow:0 0 0 2px var(--bronze),0 0 0 4px #000,0 10px 30px rgba(0,0,0,.6)}
+}
+
+/* the three heroes */
+.heroes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.hcard.soon{cursor:default}
+.hcard.soon:hover{transform:none;border-color:var(--bronze);box-shadow:inset 0 0 0 1px #000,inset 0 0 40px rgba(0,0,0,.7),0 10px 26px rgba(0,0,0,.55)}
+.hbox .sil{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:auto;height:176px!important;max-width:none;z-index:2;filter:drop-shadow(0 0 1px rgba(210,84,222,.9)) drop-shadow(0 0 14px rgba(139,40,153,.75));animation:silp 4s ease-in-out infinite}
+@keyframes silp{50%{filter:drop-shadow(0 0 1px rgba(250,231,192,.9)) drop-shadow(0 0 22px rgba(210,84,222,.9))}}
+@media (max-width:1000px) and (min-width:901px){.heroes{grid-template-columns:repeat(2,1fr)}}
+.hcard{position:relative;text-align:center;padding:26px 18px 24px;border:2px solid var(--bronze);border-radius:8px;cursor:pointer;
+  background:radial-gradient(120% 80% at 50% 38%,rgba(139,40,153,.28),transparent 62%),linear-gradient(180deg,#201a1e,#171115);
+  box-shadow:inset 0 0 0 1px #000,inset 0 0 40px rgba(0,0,0,.7),0 10px 26px rgba(0,0,0,.55);transition:transform .25s,border-color .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.hcard:hover,.hcard.go{transform:translateY(-6px);border-color:var(--gold);box-shadow:inset 0 0 0 1px #000,inset 0 0 40px rgba(0,0,0,.6),0 0 26px rgba(210,84,222,.45),0 14px 30px rgba(0,0,0,.6)}
+.hbox{position:relative;height:230px;margin-bottom:6px}
+.hbox canvas{position:absolute;left:-18px;top:0;width:calc(100% + 36px);height:calc(100% + 90px);pointer-events:none;z-index:1}
+.hcard{overflow:hidden}.hcard h3,.hcard .cls,.hcard p{position:relative;z-index:2;text-shadow:0 2px 8px #171115,0 0 14px #171115}
+.hbox .idle{z-index:2}
+.hbox .shade{position:absolute;left:50%;bottom:26px;width:110px;height:22px;margin-left:-55px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent)}
+.hbox .idle{position:absolute;left:50%;bottom:34px;width:160px;height:150px;margin-left:-80px;background-repeat:no-repeat;animation:idle 1.2s steps(8) infinite}
+@keyframes idle{to{background-position:-1280px 0}}
+.hcard h3{font-size:26px}
+.hcard .cls{font-family:Cinzel,serif;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);margin:2px 0 10px}
+.hcard p{margin:0;font-size:18px;color:var(--dim)}
+.hint{text-align:center;color:var(--dim);font-style:italic;margin-top:18px}
+@media (max-width:900px){.heroes{grid-template-columns:1fr;max-width:420px;margin:0 auto}}
+
+/* sound button */
+.snd{position:fixed;right:18px;bottom:18px;z-index:25;width:52px;height:52px;border-radius:50%;border:2px solid var(--bronze);cursor:pointer;padding:0;
+  background:radial-gradient(circle at 35% 30%,#3a3035,#171115 70%);box-shadow:inset 0 0 0 1px #000,0 6px 16px rgba(0,0,0,.6);color:var(--gold);transition:border-color .2s,box-shadow .2s,transform .2s}
+.snd:hover{border-color:var(--gold);transform:translateY(-2px)}
+.snd.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px #000,0 0 18px rgba(210,84,222,.6),0 6px 16px rgba(0,0,0,.6)}
+@media (max-width:520px){.bar nav{gap:12px}.bar nav a{font-size:11px;letter-spacing:.1em;white-space:nowrap}}
+.lede,.tag{text-shadow:0 2px 10px #0d030c,0 0 24px #0d030c}
+.snd svg{width:26px;height:26px;display:block;margin:auto}
+.snd .w{opacity:0;transition:opacity .2s}.snd.on .w{opacity:1}
+.snd .x{transition:opacity .2s}.snd.on .x{opacity:0}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
@@ -162,6 +233,7 @@ footer a:hover{color:var(--cream)}
   <a class="home" href="#top" aria-label="Wellz Digitalez home"><img class="mark" src="assets/mark_160.webp" srcset="assets/mark_160.webp 1x, assets/mark_400.webp 2x" width="160" height="96" alt="WD"></a>
   <nav>
     <a href="#game">Our game</a>
+    <a href="#heroes">Heroes</a>
     <a href="#studio">Studio</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -169,6 +241,13 @@ footer a:hover{color:var(--cream)}
 
 <main id="top">
 <section class="hero">
+<div class="scene" id="scene" aria-hidden="true">
+<div class="ly a" data-k=".44"><i class="sway de flip" data-n="tree_windbent_pine" data-f="8" data-fps="4" style="--w:392px;--h:497px;--x:-1456px;--b:181px"></i><i class="sway de" data-n="round_tree" data-f="8" data-fps="4" style="--w:538px;--h:569px;--x:-1356px;--b:176px"></i><i class="sway de" data-n="tree_river_birch" data-f="8" data-fps="4" style="--w:357px;--h:494px;--x:-1072px;--b:195px"></i><i class="sway de flip" data-n="tree_windbent_pine" data-f="8" data-fps="4" style="--w:392px;--h:497px;--x:-848px;--b:204px"></i><i class="sway de flip" data-n="round_tree" data-f="8" data-fps="4" style="--w:538px;--h:569px;--x:-784px;--b:199px"></i><i class="sway de" data-n="tree_windbent_pine" data-f="8" data-fps="4" style="--w:392px;--h:497px;--x:-511px;--b:177px"></i><i class="sway de flip" data-n="round_tree" data-f="8" data-fps="4" style="--w:538px;--h:569px;--x:-406px;--b:208px"></i><i class="sway de" data-n="tree_river_birch" data-f="8" data-fps="4" style="--w:357px;--h:494px;--x:-114px;--b:175px"></i><i class="sway de" data-n="tree_windbent_pine" data-f="8" data-fps="4" style="--w:392px;--h:497px;--x:69px;--b:175px"></i><i class="sway de" data-n="round_tree" data-f="8" data-fps="4" style="--w:538px;--h:569px;--x:163px;--b:207px"></i><i class="sway de flip" data-n="tree_windbent_pine" data-f="8" data-fps="4" style="--w:392px;--h:497px;--x:442px;--b:198px"></i><i class="sway de flip" data-n="round_tree" data-f="8" data-fps="4" style="--w:538px;--h:569px;--x:548px;--b:208px"></i><i class="sway de flip" data-n="tree_river_birch" data-f="8" data-fps="4" style="--w:357px;--h:494px;--x:873px;--b:183px"></i><i class="sway de flip" data-n="tree_windbent_pine" data-f="8" data-fps="4" style="--w:392px;--h:497px;--x:1030px;--b:184px"></i><i class="sway mo" data-n="tree_windbent_pine" data-f="8" data-fps="4" style="--w:392px;--h:497px;--x:-524px;--b:136px"></i><i class="sway mo flip" data-n="tree_river_birch" data-f="8" data-fps="4" style="--w:357px;--h:494px;--x:-354px;--b:145px"></i><i class="sway mo" data-n="tree_windbent_pine" data-f="8" data-fps="4" style="--w:392px;--h:497px;--x:-224px;--b:159px"></i><i class="sway mo flip" data-n="tree_river_birch" data-f="8" data-fps="4" style="--w:357px;--h:494px;--x:-59px;--b:161px"></i><i class="sway mo" data-n="tree_windbent_pine" data-f="8" data-fps="4" style="--w:392px;--h:497px;--x:66px;--b:143px"></i></div>
+<div class="ly b" data-k=".32"><i class="sway de" data-n="round_tree" data-f="8" data-fps="4" style="--w:538px;--h:569px;--x:-1484px;--b:67px"></i><i class="sway de" data-n="tree_river_birch" data-f="8" data-fps="4" style="--w:357px;--h:494px;--x:-1145px;--b:93px"></i><i class="sway de flip" data-n="tree_field_oak" data-f="8" data-fps="4" style="--w:521px;--h:405px;--x:-984px;--b:90px"></i><i class="sway de" data-n="tree_windbent_pine" data-f="8" data-fps="4" style="--w:392px;--h:497px;--x:-732px;--b:69px"></i><i class="sway de flip" data-n="round_tree_2" data-f="8" data-fps="4" style="--w:538px;--h:383px;--x:-569px;--b:83px"></i><i class="sway de flip" data-n="round_tree" data-f="8" data-fps="4" style="--w:538px;--h:569px;--x:-318px;--b:88px"></i><i class="sway de" data-n="tree_river_birch" data-f="8" data-fps="4" style="--w:357px;--h:494px;--x:13px;--b:66px"></i><i class="sway de flip" data-n="tree_field_oak" data-f="8" data-fps="4" style="--w:521px;--h:405px;--x:155px;--b:82px"></i><i class="sway de" data-n="tree_windbent_pine" data-f="8" data-fps="4" style="--w:392px;--h:497px;--x:436px;--b:93px"></i><i class="sway de" data-n="round_tree_2" data-f="8" data-fps="4" style="--w:538px;--h:383px;--x:600px;--b:66px"></i><i class="sway de flip" data-n="round_tree" data-f="8" data-fps="4" style="--w:538px;--h:569px;--x:861px;--b:79px"></i><i class="sway mo flip" data-n="tree_river_birch" data-f="8" data-fps="4" style="--w:357px;--h:494px;--x:-472px;--b:56px"></i><i class="sway mo" data-n="tree_windbent_pine" data-f="8" data-fps="4" style="--w:392px;--h:497px;--x:-319px;--b:71px"></i><i class="sway mo flip" data-n="small_tree" data-f="8" data-fps="4" style="--w:268px;--h:310px;--x:-88px;--b:80px"></i><i class="sway mo flip" data-n="tree_river_birch" data-f="8" data-fps="4" style="--w:357px;--h:494px;--x:28px;--b:74px"></i></div>
+<div class="ly m" data-k=".18"><i class="sway de flip" data-n="tree_field_oak" data-f="8" data-fps="4" style="--w:521px;--h:405px;--x:-1411px;--b:14px"></i><i class="sway de flip" data-n="small_tree" data-f="8" data-fps="4" style="--w:268px;--h:310px;--x:-1057px;--b:23px"></i><i class="sway de flip" data-n="round_tree_2" data-f="8" data-fps="4" style="--w:538px;--h:383px;--x:-900px;--b:10px"></i><i class="sway de flip" data-n="small_tree" data-f="8" data-fps="4" style="--w:268px;--h:310px;--x:-549px;--b:17px"></i><i class="sway de flip" data-n="tree_field_oak" data-f="8" data-fps="4" style="--w:521px;--h:405px;--x:-385px;--b:23px"></i><i class="sway de" data-n="small_tree" data-f="8" data-fps="4" style="--w:268px;--h:310px;--x:-36px;--b:17px"></i><i class="sway de" data-n="round_tree_2" data-f="8" data-fps="4" style="--w:538px;--h:383px;--x:107px;--b:0px"></i><i class="sway de flip" data-n="small_tree" data-f="8" data-fps="4" style="--w:268px;--h:310px;--x:491px;--b:27px"></i><i class="sway de" data-n="tree_field_oak" data-f="8" data-fps="4" style="--w:521px;--h:405px;--x:585px;--b:14px"></i><i class="sway de flip" data-n="small_tree" data-f="8" data-fps="4" style="--w:268px;--h:310px;--x:960px;--b:6px"></i><i class="sway mo flip" data-n="small_tree" data-f="8" data-fps="4" style="--w:268px;--h:310px;--x:-404px;--b:1px"></i><i class="sway mo flip" data-n="small_tree" data-f="8" data-fps="4" style="--w:268px;--h:310px;--x:-202px;--b:-8px"></i><i class="sway mo flip" data-n="small_tree" data-f="8" data-fps="4" style="--w:268px;--h:310px;--x:9px;--b:3px"></i></div>
+<div class="ly f" data-k=".06"><i class="sway de flip" data-n="round_tree_2" data-f="8" data-fps="4" style="--w:538px;--h:383px;--x:-1449px;--b:-9px"></i><i class="sway de flip" data-n="bush_dogwood" data-f="8" data-fps="4" style="--w:256px;--h:185px;--x:-1075px;--b:18px"></i><i class="sway de" data-n="bush_hazel" data-f="8" data-fps="4" style="--w:256px;--h:158px;--x:-880px;--b:14px"></i><i class="sway de flip" data-n="bush_dogwood" data-f="8" data-fps="4" style="--w:256px;--h:185px;--x:-637px;--b:-15px"></i><i class="sway de flip" data-n="bush_dogwood" data-f="8" data-fps="4" style="--w:256px;--h:185px;--x:217px;--b:17px"></i><i class="sway de flip" data-n="round_tree_2" data-f="8" data-fps="4" style="--w:538px;--h:383px;--x:256px;--b:7px"></i><i class="sway de flip" data-n="bush_dogwood" data-f="8" data-fps="4" style="--w:256px;--h:185px;--x:622px;--b:7px"></i><i class="sway de flip" data-n="bush_hazel" data-f="8" data-fps="4" style="--w:256px;--h:158px;--x:796px;--b:-5px"></i><i class="sway mo" data-n="bush_hazel" data-f="8" data-fps="4" style="--w:256px;--h:158px;--x:-385px;--b:3px"></i><i class="sway mo" data-n="bush_dogwood" data-f="8" data-fps="4" style="--w:256px;--h:185px;--x:-195px;--b:-18px"></i><i class="sway mo" data-n="bush_hazel" data-f="8" data-fps="4" style="--w:256px;--h:158px;--x:9px;--b:-12px"></i></div>
+<div class="ly h" data-k="0"><i class="sway de" data-n="bush_dogwood" data-f="8" data-fps="4" style="--w:256px;--h:185px;--x:-1370px;--b:-65px"></i><i class="sway de" data-n="bush_hazel" data-f="8" data-fps="4" style="--w:256px;--h:158px;--x:-1219px;--b:-68px"></i><i class="sway de flip" data-n="bush_dogwood" data-f="8" data-fps="4" style="--w:256px;--h:185px;--x:-1061px;--b:-76px"></i><i class="sway de" data-n="bush_hazel" data-f="8" data-fps="4" style="--w:256px;--h:158px;--x:-916px;--b:-67px"></i><i class="sway de flip" data-n="bush_dogwood" data-f="8" data-fps="4" style="--w:256px;--h:185px;--x:-787px;--b:-79px"></i><i class="sway de" data-n="bush_hazel" data-f="8" data-fps="4" style="--w:256px;--h:158px;--x:-639px;--b:-80px"></i><i class="sway de" data-n="bush_dogwood" data-f="8" data-fps="4" style="--w:256px;--h:185px;--x:-458px;--b:-81px"></i><i class="sway de" data-n="bush_hazel" data-f="8" data-fps="4" style="--w:256px;--h:158px;--x:-323px;--b:-68px"></i><i class="sway de flip" data-n="bush_dogwood" data-f="8" data-fps="4" style="--w:256px;--h:185px;--x:-159px;--b:-62px"></i><i class="sway de flip" data-n="bush_hazel" data-f="8" data-fps="4" style="--w:256px;--h:158px;--x:-48px;--b:-66px"></i><i class="sway de" data-n="bush_dogwood" data-f="8" data-fps="4" style="--w:256px;--h:185px;--x:104px;--b:-76px"></i><i class="sway de" data-n="bush_hazel" data-f="8" data-fps="4" style="--w:256px;--h:158px;--x:290px;--b:-82px"></i><i class="sway de" data-n="bush_dogwood" data-f="8" data-fps="4" style="--w:256px;--h:185px;--x:422px;--b:-68px"></i><i class="sway de flip" data-n="bush_hazel" data-f="8" data-fps="4" style="--w:256px;--h:158px;--x:564px;--b:-66px"></i><i class="sway de flip" data-n="bush_dogwood" data-f="8" data-fps="4" style="--w:256px;--h:185px;--x:720px;--b:-67px"></i><i class="sway de" data-n="bush_hazel" data-f="8" data-fps="4" style="--w:256px;--h:158px;--x:857px;--b:-68px"></i><i class="sway de" data-n="bush_dogwood" data-f="8" data-fps="4" style="--w:256px;--h:185px;--x:1028px;--b:-65px"></i><i class="sway mo" data-n="bush_hazel" data-f="8" data-fps="4" style="--w:256px;--h:158px;--x:-368px;--b:-60px"></i><i class="sway mo" data-n="bush_dogwood" data-f="8" data-fps="4" style="--w:256px;--h:185px;--x:-248px;--b:-60px"></i><i class="sway mo flip" data-n="bush_hazel" data-f="8" data-fps="4" style="--w:256px;--h:158px;--x:-128px;--b:-60px"></i><i class="sway mo flip" data-n="bush_dogwood" data-f="8" data-fps="4" style="--w:256px;--h:185px;--x:-8px;--b:-60px"></i><i class="sway mo flip" data-n="bush_hazel" data-f="8" data-fps="4" style="--w:256px;--h:158px;--x:112px;--b:-60px"></i></div>
+</div>
   <div class="logo-wrap" id="logo">
     <img class="logo" src="assets/logo_720.webp" srcset="assets/logo_400.webp 400w, assets/logo_720.webp 720w, assets/logo_1209.webp 1209w" sizes="(max-width:770px) 78vw, 600px" width="1209" height="1068" alt="Wellz Digitalez">
     <div class="shine" aria-hidden="true"></div>
@@ -223,6 +302,47 @@ footer a:hover{color:var(--cream)}
   </div>
 </section>
 
+<section id="journey">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>The Descent</h2>
+      <div class="rule"><i></i><b></b><i></i></div>
+    </div>
+    <div class="journey">
+      <div class="jstage" id="jstage">
+        <img class="on" src="assets/story_river.jpg" width="1280" height="720" alt="A Knight standing on the riverbank in Palli, facing the river" loading="lazy">
+        <img src="assets/shot_palli_ganesh.jpg" width="1280" height="720" alt="A Knight standing beside Ganesh outside his house in Palli" loading="lazy">
+        <img src="assets/story_rift.jpg" width="1280" height="720" alt="A Mage standing before the Rift" loading="lazy">
+        <img src="assets/shot_coop_duo.jpg" width="1280" height="720" alt="A Knight and a Mage fighting skeletons together in the Depths" loading="lazy">
+        <img src="assets/story_khala.jpg" width="1280" height="720" alt="A Knight fighting the boss Khala" loading="lazy">
+      </div>
+      <div class="jsteps" id="jsteps">
+        <div class="step on"><img class="simg" src="assets/story_river.jpg" width="1280" height="720" alt="A Knight standing on the riverbank in Palli, facing the river" loading="lazy"><div class="num">I</div><h3>Wake in Palli</h3><p>You wake in the town of Palli, new to the world and already needed.</p></div>
+        <div class="step"><img class="simg" src="assets/shot_palli_ganesh.jpg" width="1280" height="720" alt="A Knight standing beside Ganesh outside his house in Palli" loading="lazy"><div class="num">II</div><h3>Meet the town</h3><p>Ganesh, Karmara at the forge and Vaidya the potion brewer keep Palli alive. Each has a voice, a story and something you will need.</p></div>
+        <div class="step"><img class="simg" src="assets/story_rift.jpg" width="1280" height="720" alt="A Mage standing before the Rift" loading="lazy"><div class="num">III</div><h3>Step into the Rift</h3><p>Three moons ago a portal opened at the edge of town. Everything below it is yours to face.</p></div>
+        <div class="step"><img class="simg" src="assets/shot_coop_duo.jpg" width="1280" height="720" alt="A Knight and a Mage fighting skeletons together in the Depths" loading="lazy"><div class="num">IV</div><h3>Fight through the Depths</h3><p>Every descent builds the Depths fresh. Learn skills, find gear and push deeper, alone or with a friend beside you.</p></div>
+        <div class="step"><img class="simg" src="assets/story_khala.jpg" width="1280" height="720" alt="A Knight fighting the boss Khala" loading="lazy"><div class="num">V</div><h3>Face what waits below</h3><p>Bosses guard the way down. Beat one, and the next Depth opens.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="heroes">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>The Wardens</h2>
+      <div class="rule"><i></i><b></b><i></i></div>
+    </div>
+    <div class="heroes">
+      <div class="hcard rv d1" tabindex="0" role="button" aria-label="Arjun, the Knight. Show a skill." data-ax=".504" data-ay=".513" data-oy="8" data-fx="cry_sc" data-fw="448" data-fh="304" data-fn="14"><div class="hbox"><span class="shade"></span><span class="idle" style="background-image:url(assets/idle_knight.webp)"></span><canvas></canvas></div><h3>Arjun</h3><div class="cls">Knight</div><p>Shield first, questions later. Arjun holds the line so the others can work.</p></div>
+      <div class="hcard rv d2" tabindex="0" role="button" aria-label="Anakati, the Mage. Show a skill." data-ax=".5" data-ay=".507" data-oy="8" data-fx="nova_sc" data-fw="448" data-fh="447" data-fn="9"><div class="hbox"><span class="shade"></span><span class="idle" style="background-image:url(assets/idle_mage.webp)"></span><canvas></canvas></div><h3>Anakati</h3><div class="cls">Mage</div><p>Ana bends fire and frost, and argues with both.</p></div>
+      <div class="hcard rv d3" tabindex="0" role="button" aria-label="Albedon, the Rogue. Show a skill." data-ax=".502" data-ay=".474" data-oy="12" data-fx="blossom_sc" data-fw="384" data-fh="262" data-fn="16"><div class="hbox"><span class="shade"></span><span class="idle" style="background-image:url(assets/idle_rogue.webp)"></span><canvas></canvas></div><h3>Albedon</h3><div class="cls">Rogue</div><p>Al is fast, quiet with a blade, and never quiet otherwise.</p></div>
+      <div class="hcard soon rv d3" aria-label="A fourth Warden, coming soon"><div class="hbox"><span class="shade"></span><img class="sil" src="assets/soon_warden.webp" width="76" height="176" alt="" loading="lazy"></div><h3>? ? ?</h3><div class="cls">Coming soon</div><p>A fourth Warden is on the way.</p></div>
+    </div>
+    <p class="hint rv">Hover or tap a Warden to see a skill.</p>
+  </div>
+</section>
+
 <section id="studio">
   <div class="wrap">
     <div class="head rv">
@@ -251,6 +371,7 @@ footer a:hover{color:var(--cream)}
   </div>
 </section>
 </main>
+<button class="snd" id="snd" aria-label="Turn sound on" aria-pressed="false" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
 
 <footer>
   <img src="assets/word_600.webp" width="600" height="236" alt="Wellz Digitalez" loading="lazy">
@@ -299,6 +420,63 @@ footer a:hover{color:var(--cream)}
     el.addEventListener('pointerleave',function(){el.style.transform=''});
   }
   if(matchMedia('(hover:hover)').matches)tilt(stage,5);
+
+
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // hero scene: trees sway frame by frame, and each depth slides at its own speed while you scroll
+  var scene=document.getElementById('scene'),sw=[].slice.call(scene.querySelectorAll('.sway')).filter(function(e){return getComputedStyle(e).display!=='none'}),
+      lys=[].slice.call(scene.querySelectorAll('.ly')),seen=true;
+  sw.forEach(function(e){e.style.backgroundImage='url(assets/sw_'+e.dataset.n+'.webp)';e._o=Math.random()*8;e._w=parseFloat(e.style.getPropertyValue('--w'));e._h=parseFloat(e.style.getPropertyValue('--h'));e._l=-1});
+  new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen&&!still)requestAnimationFrame(swayStep)}).observe(scene);
+  function swayStep(t){
+    if(!seen||document.hidden)return;
+    for(var i=0;i<sw.length;i++){var e=sw[i],f=Math.floor(t*e.dataset.fps/1000+e._o)%e.dataset.f;
+      if(f!==e._l){e._l=f;e.style.backgroundPosition=(-(f%4)*e._w)+'px '+(-Math.floor(f/4)*e._h)+'px'}}
+    requestAnimationFrame(swayStep);
+  }
+  if(!still)requestAnimationFrame(swayStep);
+  function par(){var y=scrollY;if(y>innerHeight*1.2)return;lys.forEach(function(l){l.style.transform='translate3d(0,'+(y*l.dataset.k)+'px,0)'})}
+  if(!still){addEventListener('scroll',par,{passive:true});par()}
+
+  // the journey: the step nearest the middle of the screen picks the picture
+  var jimgs=document.querySelectorAll('#jstage img'),jst=[].slice.call(document.querySelectorAll('#jsteps .step'));
+  var jo=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var i=jst.indexOf(e.target);
+    jst.forEach(function(s,k){s.classList.toggle('on',k===i)});jimgs.forEach(function(m,k){m.classList.toggle('on',k===i)})})},{rootMargin:'-48% 0px -48% 0px'});
+  jst.forEach(function(s){jo.observe(s)});
+
+  // the heroes: hover or tap plays one of their skills over them, at the art's own size or smaller
+  [].forEach.call(document.querySelectorAll('.hcard[data-fx]'),function(card){
+    var cv=card.querySelector('canvas'),g=cv.getContext('2d'),im=null,busy=false,d=card.dataset,fw=+d.fw,fh=+d.fh,fn=+d.fn;
+    function play(){
+      if(busy||still)return;busy=true;card.classList.add('go');tick(660);
+      if(!im){im=new Image();im.onload=run;im.onerror=function(){busy=false;card.classList.remove('go')};im.src='assets/fx_'+d.fx+'.webp'}else run();
+    }
+    function run(){
+      var r=cv.getBoundingClientRect(),D=Math.min(devicePixelRatio||1,2);cv.width=r.width*D;cv.height=r.height*D;
+      var sc=Math.min(1,r.width/fw)*D,t0=performance.now();
+      (function fr(t){var f=Math.floor((t-t0)/70);g.clearRect(0,0,cv.width,cv.height);
+        if(f>=fn){busy=false;card.classList.remove('go');return}
+        g.drawImage(im,(f%8)*fw,Math.floor(f/8)*fh,fw,fh,cv.width/2-fw*sc*d.ax,cv.height-(90+34+ +d.oy)*D-fh*sc*d.ay,fw*sc,fh*sc);requestAnimationFrame(fr)})(t0);
+    }
+    card.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')play()});
+    card.addEventListener('click',play);
+    card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}});
+  });
+
+  // sound: off until asked for. Palli's own ambience, and a soft tick on buttons
+  var snd=document.getElementById('snd'),amb=null,ac=null,sOn=false;
+  function tick(hz){
+    if(!sOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),v=ac.createGain(),n=ac.currentTime;
+      o.type='triangle';o.frequency.setValueAtTime(hz||520,n);o.frequency.exponentialRampToValueAtTime((hz||520)*.6,n+.09);
+      v.gain.setValueAtTime(.05,n);v.gain.exponentialRampToValueAtTime(.0001,n+.11);o.connect(v);v.connect(ac.destination);o.start(n);o.stop(n+.12)}catch(e){}
+  }
+  function fade(to){var a=amb;if(!a)return;var st=a.volume,t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/900);a.volume=Math.max(0,Math.min(1,st+(to-st)*k));if(k<1)requestAnimationFrame(f);else if(!to)a.pause()})(t0)}
+  snd.addEventListener('click',function(){
+    sOn=!sOn;snd.classList.toggle('on',sOn);snd.setAttribute('aria-pressed',sOn);snd.setAttribute('aria-label',sOn?'Turn sound off':'Turn sound on');
+    if(sOn){if(!amb){amb=new Audio('assets/amb_palli.mp3');amb.loop=true;amb.volume=0}var p=amb.play();if(p&&p.catch)p.catch(function(){});fade(.45);tick(660)}else fade(0);
+  });
+  document.addEventListener('visibilitychange',function(){if(amb&&sOn){if(document.hidden)amb.pause();else{var p=amb.play();if(p&&p.catch)p.catch(function(){})}}});
+  [].forEach.call(document.querySelectorAll('.btn,.thumbs button,.bar nav a'),function(b){b.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')tick(440)});b.addEventListener('click',function(){tick(620)})});
 
   // embers drifting up, leaning away from the pointer; glow follows the pointer
   var c=document.getElementById('embers'),x=c.getContext('2d'),W,H,D=Math.min(devicePixelRatio||1,2),P=[],mx=.5,my=.3;
