@@ -106,6 +106,7 @@ section{padding:90px 20px;position:relative}
 .thumbs button img{width:100%;height:100%;object-fit:cover;opacity:.7;transition:opacity .2s}
 .thumbs button:hover,.thumbs button.on{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 0 14px rgba(210,84,222,.6)}
 .thumbs button:hover img,.thumbs button.on img{opacity:1}
+.cap{margin:12px 0 0;text-align:center;font-style:italic;color:var(--gold);min-height:1.5em}
 .mdlogo{width:min(100%,380px);margin:0 auto 10px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6))}
 .game p{margin:0 0 14px}
 .facts{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:8px}
@@ -191,26 +192,28 @@ footer a:hover{color:var(--cream)}
       <div>
         <div class="stage" id="stage">
           <img class="on" src="assets/trailer_poster.jpg" width="1280" height="720" alt="Malformed Depths trailer">
-          <img src="assets/shot_palli_farm.jpg" width="1280" height="720" alt="The town of Palli" loading="lazy">
-          <img src="assets/shot_palli_winter.jpg" width="1280" height="720" alt="Palli in winter" loading="lazy">
-          <img src="assets/shot_ossuary_fire.jpg" width="1280" height="720" alt="A fight in the Ossuary" loading="lazy">
+          <img src="assets/shot_palli_ganesh.jpg" width="1280" height="720" alt="A Knight standing beside Ganesh outside his house in Palli" loading="lazy">
+          <img src="assets/shot_coop_duo.jpg" width="1280" height="720" alt="A Knight and a Mage fighting skeletons together in the Depths" loading="lazy">
+          <img src="assets/shot_coop_five.jpg" width="1280" height="720" alt="Five heroes fighting together in the Depths" loading="lazy">
           <button class="play" id="play" aria-label="Play the trailer">
             <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fae7c0"/><stop offset="1" stop-color="#c27647"/></linearGradient></defs><circle cx="50" cy="50" r="45" fill="rgba(20,4,18,.78)" stroke="url(#pg)" stroke-width="5"/><path d="M41 30 L72 50 L41 70 Z" fill="url(#pg)"/></svg>
           </button>
         </div>
         <div class="thumbs" id="thumbs">
           <button class="on" data-i="0" aria-label="Trailer"><img src="assets/trailer_poster.jpg" alt="" loading="lazy"></button>
-          <button data-i="1" aria-label="Screenshot: Palli"><img src="assets/shot_palli_farm.jpg" alt="" loading="lazy"></button>
-          <button data-i="2" aria-label="Screenshot: winter"><img src="assets/shot_palli_winter.jpg" alt="" loading="lazy"></button>
-          <button data-i="3" aria-label="Screenshot: Ossuary"><img src="assets/shot_ossuary_fire.jpg" alt="" loading="lazy"></button>
+          <button data-i="1" aria-label="Screenshot: Palli"><img src="assets/shot_palli_ganesh.jpg" alt="" loading="lazy"></button>
+          <button data-i="2" aria-label="Screenshot: couch co-op"><img src="assets/shot_coop_duo.jpg" alt="" loading="lazy"></button>
+          <button data-i="3" aria-label="Screenshot: five players"><img src="assets/shot_coop_five.jpg" alt="" loading="lazy"></button>
         </div>
+        <p class="cap" id="cap" aria-live="polite">Watch the trailer</p>
       </div>
       <div>
         <img class="mdlogo" src="assets/md_logo.webp" width="1517" height="550" alt="Malformed Depths" loading="lazy">
-        <p>A dark action RPG. Wake by the river, find the town of Palli, and descend into the Rift. Pick a Knight, a Mage or a Rogue, and grow stronger with every run.</p>
+        <p>A dark action RPG. Wake in the town of Palli and descend into the Rift. Pick a Knight, a Mage or a Rogue, play alone or with a friend in couch co-op, and grow stronger with every run.</p>
         <ul class="facts">
           <li>Plays in your browser, on phone or PC. Nothing to download.</li>
           <li>Three heroes, each with their own skills.</li>
+          <li>Couch co-op on PC. Up to five players planned for Steam.</li>
           <li>A living town with voiced characters, weather and seasons.</li>
           <li>Free demo, updated every week.</li>
         </ul>
@@ -270,12 +273,13 @@ footer a:hover{color:var(--cream)}
 
   // gallery + trailer
   var stage=document.getElementById('stage'),imgs=stage.querySelectorAll('img'),play=document.getElementById('play'),
-      thumbs=[].slice.call(document.querySelectorAll('#thumbs button')),vid=null;
+      thumbs=[].slice.call(document.querySelectorAll('#thumbs button')),vid=null,cap=document.getElementById('cap'),
+      CAPS=['Watch the trailer','Palli, the town where you wake. Ganesh waits outside his house.','Couch co-op: two heroes fight side by side in the Depths.','Up to five players together, planned for the Steam release.'];
   function show(i){
     if(vid){vid.pause();vid.remove();vid=null}
     imgs.forEach(function(im,k){im.classList.toggle('on',k===i)});
     thumbs.forEach(function(t,k){t.classList.toggle('on',k===i)});
-    play.style.display=i===0?'':'none';
+    play.style.display=i===0?'':'none';cap.textContent=CAPS[i];
   }
   thumbs.forEach(function(t){t.addEventListener('click',function(){show(+t.dataset.i)})});
   play.addEventListener('click',function(){
