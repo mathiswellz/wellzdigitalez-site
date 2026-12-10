@@ -290,7 +290,7 @@ footer a:hover{color:var(--cream)}
 
   if(reduce)return;
 
-  // logo and trailer tilt toward the pointer
+  // the trailer tilts toward the pointer (the logo only floats and shines)
   function tilt(el,max){
     el.addEventListener('pointermove',function(e){
       var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -298,7 +298,6 @@ footer a:hover{color:var(--cream)}
     });
     el.addEventListener('pointerleave',function(){el.style.transform=''});
   }
-  tilt(document.getElementById('logo'),14);
   if(matchMedia('(hover:hover)').matches)tilt(stage,5);
 
   // embers drifting up, leaning away from the pointer; glow follows the pointer
