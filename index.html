@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wellz Digitalez | Independent game studio in Detroit</title>
+<meta name="description" content="Wellz Digitalez is an independent game studio in Detroit, Michigan, and the maker of Malformed Depths, a dark action RPG you can play free in your browser.">
+<meta property="og:title" content="Wellz Digitalez">
+<meta property="og:description" content="Independent game studio in Detroit. Makers of Malformed Depths.">
+<meta property="og:image" content="https://wellzdigitalez.com/assets/share.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#140412">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/icon_64.png">
+<link rel="apple-touch-icon" href="assets/icon_180.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/cinzel-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/mb_gold_hover.webp">
+<link rel="preload" as="image" href="assets/mb_hover.webp">
+<style>
+@font-face{font-family:Cinzel;font-weight:500;src:url(assets/fonts/cinzel-latin-500-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Cinzel;font-weight:700;src:url(assets/fonts/cinzel-latin-700-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Garamond;font-weight:400;src:url(assets/fonts/eb-garamond-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Garamond;font-weight:600;src:url(assets/fonts/eb-garamond-latin-600-normal.woff2) format('woff2');font-display:swap}
+:root{
+  /* every colour below is sampled from the Wellz Digitalez logo */
+  --night:#0d030c; --plum:#140412; --plum2:#260c1f; --plum3:#3c1530; --wine:#70243d;
+  --cream:#fae7c0; --gold:#e6b07a; --gold2:#c27647; --bronze:#8f5236;
+  --amethyst:#8b2899; --amethyst2:#d254de; --ember:#e4190a;
+  --ink:#f3e3c4; --dim:#c9a98f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ink);font-family:Garamond,Georgia,serif;font-size:19px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.04em;margin:0;color:var(--cream)}
+img{max-width:100%;height:auto;display:block}
+
+/* moving backdrop */
+.sky{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(60vmax 60vmax at var(--gx,30%) var(--gy,20%),rgba(139,40,153,.30),transparent 60%),
+  radial-gradient(50vmax 50vmax at 85% 75%,rgba(112,36,61,.38),transparent 62%),
+  radial-gradient(40vmax 40vmax at 10% 90%,rgba(194,118,71,.12),transparent 60%),
+  linear-gradient(180deg,#0d030c,#140412 40%,#1b0718)}
+#embers{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+
+/* top bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;transition:background .35s,padding .35s,box-shadow .35s}
+.bar.on{background:rgba(13,3,12,.86);backdrop-filter:blur(8px);padding:8px 22px;box-shadow:0 1px 0 rgba(230,176,122,.25),0 10px 30px rgba(0,0,0,.5)}
+.bar .mark{width:80px;height:auto;transition:width .35s,filter .3s;filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+.bar.on .mark{width:62px}
+.bar a.home:hover .mark{filter:drop-shadow(0 0 12px rgba(210,84,222,.75))}
+.bar nav{display:flex;gap:26px}
+.bar nav a{font-family:Cinzel,serif;font-weight:500;font-size:14px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--cream);position:relative;padding:6px 0}
+.bar nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--amethyst2),transparent);transform:scaleX(0);transition:transform .3s}
+.bar nav a:hover::after,.bar nav a.cur::after{transform:scaleX(1)}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 20px 70px;position:relative;perspective:1200px}
+.logo-wrap{position:relative;width:min(78vw,600px);aspect-ratio:1209/1068;transform-style:preserve-3d;transition:transform .2s ease-out;will-change:transform}
+.logo-wrap::before{content:"";position:absolute;inset:-14% -10%;background:radial-gradient(closest-side,rgba(210,84,222,.42),rgba(139,40,153,.18) 45%,transparent 70%);animation:pulse 5s ease-in-out infinite;z-index:-1}
+.logo{width:100%;height:100%!important;animation:float 7s ease-in-out infinite;filter:drop-shadow(0 18px 30px rgba(0,0,0,.65))}
+.shine{position:absolute;inset:0;animation:float 7s ease-in-out infinite;-webkit-mask:url(assets/logo_720.webp) center/contain no-repeat;mask:url(assets/logo_720.webp) center/contain no-repeat;pointer-events:none;overflow:hidden}
+.shine::after{content:"";position:absolute;top:-20%;bottom:-20%;width:26%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,244,214,.75),transparent);transform:skewX(-18deg);animation:sweep 6.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes pulse{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes sweep{0%,55%{left:-40%}85%,100%{left:120%}}
+.tag{font-family:Cinzel,serif;font-weight:500;font-size:clamp(15px,2.3vw,21px);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:22px 0 6px}
+.lede{max-width:620px;margin:0 auto 30px;color:var(--ink);font-size:clamp(18px,2.2vw,22px)}
+.btns{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+
+/* buttons: the game's own button art, shown at half its real size so it stays sharp */
+.btn{position:relative;display:inline-grid;place-items:center;width:260px;height:134px;background:url(assets/mb_gold.webp) center/260px 134px no-repeat;font-family:Cinzel,serif;font-weight:700;font-size:16px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--cream);text-shadow:0 2px 4px #000;transition:transform .15s,filter .25s;-webkit-tap-highlight-color:transparent}
+.btn span{max-width:170px;line-height:1.2}
+.btn:hover,.btn:focus-visible{background-image:url(assets/mb_gold_hover.webp);transform:translateY(-3px) scale(1.03);filter:drop-shadow(0 0 14px rgba(228,25,10,.55));outline:none}
+.btn:active{transform:translateY(2px) scale(.98)}
+.btn.plain{height:115px;background-image:url(assets/mb_normal.webp);background-size:260px 115px}
+.btn.plain:hover,.btn.plain:focus-visible{background-image:url(assets/mb_hover.webp)}
+.down{position:absolute;bottom:18px;left:50%;width:26px;height:26px;margin-left:-13px;border-right:3px solid var(--gold);border-bottom:3px solid var(--gold);transform:rotate(45deg);animation:bob 2s ease-in-out infinite;opacity:.8}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(8px) rotate(45deg)}}
+
+/* sections */
+section{padding:90px 20px;position:relative}
+.wrap{max-width:1060px;margin:0 auto}
+.head{text-align:center;margin-bottom:40px}
+.head h2{font-size:clamp(28px,4.4vw,44px);background:linear-gradient(180deg,#fff3d6,var(--cream) 40%,var(--gold) 70%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 var(--plum3))}
+.rule{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.rule i{height:2px;width:min(22vw,150px);background:linear-gradient(90deg,transparent,var(--gold2))}
+.rule i:last-child{transform:scaleX(-1)}
+.rule b{width:14px;height:14px;transform:rotate(45deg);background:linear-gradient(135deg,var(--amethyst2),var(--amethyst));box-shadow:0 0 14px var(--amethyst2),0 0 0 2px var(--gold2);animation:gem 3.2s ease-in-out infinite}
+@keyframes gem{0%,100%{box-shadow:0 0 8px var(--amethyst),0 0 0 2px var(--gold2)}50%{box-shadow:0 0 22px var(--amethyst2),0 0 0 2px var(--gold)}}
+
+/* panel: the game's window frame as a 9-slice border, corners at half real size; the fill is drawn in code */
+.panel{position:relative;border:42px solid transparent;border-image:url(assets/mb_frame.webp) 84/42px/0 round;padding:8px 14px;filter:drop-shadow(0 18px 34px rgba(0,0,0,.6));box-shadow:inset 0 0 36px 6px rgba(0,0,0,.6);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),#201a1e;background-clip:padding-box}
+.panel>.in{position:relative}
+
+.game{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center}
+.stage{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px var(--bronze),0 0 0 4px #000,0 10px 30px rgba(0,0,0,.6);aspect-ratio:16/9;background:#000;transform-style:preserve-3d;transition:transform .2s ease-out}
+.stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage img{opacity:0;transition:opacity .6s}
+.stage img.on{opacity:1}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(closest-side,rgba(13,3,12,.15),rgba(13,3,12,.55));border:0;cursor:pointer;z-index:3;transition:background .3s}
+.play:hover{background:radial-gradient(closest-side,rgba(139,40,153,.25),rgba(13,3,12,.5))}
+.play svg{width:86px;height:86px;filter:drop-shadow(0 0 16px rgba(210,84,222,.8));transition:transform .25s}
+.play:hover svg{transform:scale(1.12)}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.thumbs button{padding:0;border:2px solid var(--bronze);border-radius:4px;background:#000;cursor:pointer;overflow:hidden;aspect-ratio:16/9;transition:transform .2s,border-color .2s,box-shadow .2s}
+.thumbs button img{width:100%;height:100%;object-fit:cover;opacity:.7;transition:opacity .2s}
+.thumbs button:hover,.thumbs button.on{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 0 14px rgba(210,84,222,.6)}
+.thumbs button:hover img,.thumbs button.on img{opacity:1}
+.mdlogo{width:min(100%,380px);margin:0 auto 10px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.6))}
+.game p{margin:0 0 14px}
+.facts{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:8px}
+.facts li{padding-left:26px;position:relative}
+.facts li::before{content:"";position:absolute;left:4px;top:.62em;width:9px;height:9px;transform:rotate(45deg);background:var(--amethyst2);box-shadow:0 0 8px var(--amethyst2)}
+.center{display:flex;justify-content:center;margin-top:8px}
+
+.about{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center}
+.about .mark2{width:min(46vw,300px);animation:float 8s ease-in-out infinite;filter:drop-shadow(0 12px 22px rgba(0,0,0,.6))}
+.about p{margin:0 0 14px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.pills span{font-family:Cinzel,serif;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border:1px solid var(--gold2);border-radius:999px;color:var(--cream);background:rgba(60,21,48,.6)}
+
+.contact{text-align:center}
+.mail{display:inline-block;font-family:Cinzel,serif;font-weight:700;font-size:clamp(17px,3.4vw,28px);letter-spacing:.05em;color:var(--cream);text-decoration:none;padding:6px 4px;background:linear-gradient(90deg,var(--gold),var(--amethyst2),var(--gold)) bottom/200% 2px no-repeat;transition:background-position .6s,color .3s,text-shadow .3s;word-break:break-all}
+.mail:hover{background-position:100% 100%;color:#fff;text-shadow:0 0 18px rgba(210,84,222,.8)}
+
+footer{padding:46px 20px 60px;text-align:center;color:var(--dim);font-size:16px;border-top:1px solid rgba(230,176,122,.2);background:linear-gradient(180deg,transparent,rgba(13,3,12,.9))}
+footer img{width:220px;margin:0 auto 14px;opacity:.95}
+footer a{color:var(--gold);text-decoration:none}
+footer a:hover{color:var(--cream)}
+
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}
+
+@media (max-width:860px){
+  .game,.about{grid-template-columns:1fr}
+  .about{text-align:center}.about .mark2{margin:0 auto}.pills{justify-content:center}
+  .bar nav{gap:16px}.bar nav a{font-size:12px;letter-spacing:.1em}
+  section{padding:64px 14px}
+  .panel{border-width:30px;border-image-width:30px;padding:4px 6px}
+}
+@media (max-width:520px){
+  body{font-size:17.5px}
+  .bar{padding:10px 14px}.bar .mark{width:58px}.bar nav a.opt{display:none}
+  .btn{width:232px;height:120px;background-size:232px 120px;font-size:14.5px}
+  .btn.plain{height:102px;background-size:232px 102px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div>
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<header class="bar" id="bar">
+  <a class="home" href="#top" aria-label="Wellz Digitalez home"><img class="mark" src="assets/mark_160.webp" srcset="assets/mark_160.webp 1x, assets/mark_400.webp 2x" width="160" height="96" alt="WD"></a>
+  <nav>
+    <a href="#game">Our game</a>
+    <a href="#studio">Studio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="logo-wrap" id="logo">
+    <img class="logo" src="assets/logo_720.webp" srcset="assets/logo_400.webp 400w, assets/logo_720.webp 720w, assets/logo_1209.webp 1209w" sizes="(max-width:770px) 78vw, 600px" width="1209" height="1068" alt="Wellz Digitalez">
+    <div class="shine" aria-hidden="true"></div>
+  </div>
+  <p class="tag">Independent game studio &middot; Detroit</p>
+  <p class="lede">We make hand-crafted action RPGs you can start playing in seconds, on a phone or a PC.</p>
+  <div class="btns">
+    <a class="btn" href="https://malformeddepths.com/game.html"><span>Play the demo</span></a>
+    <a class="btn plain" href="#game"><span>Our game</span></a>
+  </div>
+  <a class="down" href="#game" aria-label="Scroll down"></a>
+</section>
+
+<section id="game">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Our Game</h2>
+      <div class="rule"><i></i><b></b><i></i></div>
+    </div>
+    <div class="panel rv d1"><div class="in game">
+      <div>
+        <div class="stage" id="stage">
+          <img class="on" src="assets/trailer_poster.jpg" width="1280" height="720" alt="Malformed Depths trailer">
+          <img src="assets/shot_palli_farm.jpg" width="1280" height="720" alt="The town of Palli" loading="lazy">
+          <img src="assets/shot_palli_winter.jpg" width="1280" height="720" alt="Palli in winter" loading="lazy">
+          <img src="assets/shot_ossuary_fire.jpg" width="1280" height="720" alt="A fight in the Ossuary" loading="lazy">
+          <button class="play" id="play" aria-label="Play the trailer">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fae7c0"/><stop offset="1" stop-color="#c27647"/></linearGradient></defs><circle cx="50" cy="50" r="45" fill="rgba(20,4,18,.78)" stroke="url(#pg)" stroke-width="5"/><path d="M41 30 L72 50 L41 70 Z" fill="url(#pg)"/></svg>
+          </button>
+        </div>
+        <div class="thumbs" id="thumbs">
+          <button class="on" data-i="0" aria-label="Trailer"><img src="assets/trailer_poster.jpg" alt="" loading="lazy"></button>
+          <button data-i="1" aria-label="Screenshot: Palli"><img src="assets/shot_palli_farm.jpg" alt="" loading="lazy"></button>
+          <button data-i="2" aria-label="Screenshot: winter"><img src="assets/shot_palli_winter.jpg" alt="" loading="lazy"></button>
+          <button data-i="3" aria-label="Screenshot: Ossuary"><img src="assets/shot_ossuary_fire.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div>
+      <div>
+        <img class="mdlogo" src="assets/md_logo.webp" width="1517" height="550" alt="Malformed Depths" loading="lazy">
+        <p>A dark action RPG. Wake by the river, find the town of Palli, and descend into the Rift. Pick a Knight, a Mage or a Rogue, and grow stronger with every run.</p>
+        <ul class="facts">
+          <li>Plays in your browser, on phone or PC. Nothing to download.</li>
+          <li>Three heroes, each with their own skills.</li>
+          <li>A living town with voiced characters, weather and seasons.</li>
+          <li>Free demo, updated every week.</li>
+        </ul>
+        <div class="center"><a class="btn" href="https://malformeddepths.com"><span>Visit the game</span></a></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section id="studio">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>The Studio</h2>
+      <div class="rule"><i></i><b></b><i></i></div>
+    </div>
+    <div class="panel rv d1"><div class="in about">
+      <img class="mark2" src="assets/mark_400.webp" srcset="assets/mark_400.webp 1x, assets/mark_1044.webp 2.5x" width="400" height="241" alt="" loading="lazy">
+      <div>
+        <p>Wellz Digitalez is an independent game studio in Detroit, Michigan, founded by Mathis Wellz.</p>
+        <p>We build our games in the open. Malformed Depths ships a new update about every week, and anyone can play along as it grows from a free demo into a full three-act adventure.</p>
+        <div class="pills"><span>Detroit, Michigan</span><span>Founded 2026</span><span>Action RPGs</span></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Contact</h2>
+      <div class="rule"><i></i><b></b><i></i></div>
+    </div>
+    <p class="rv d1">Press, partnerships, or just want to say hello?</p>
+    <p class="rv d2"><a class="mail" href="mailto:wellzdigitalez@gmail.com">wellzdigitalez@gmail.com</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="assets/word_600.webp" width="600" height="236" alt="Wellz Digitalez" loading="lazy">
+  <div>&copy; 2026 Wellz Digitalez LLC &middot; Detroit, Michigan</div>
+  <div><a href="https://malformeddepths.com">MalformedDepths.com</a></div>
+</footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var bar=document.getElementById('bar'),sky=document.getElementById('sky');
+  addEventListener('scroll',function(){bar.classList.toggle('on',scrollY>40)},{passive:true});
+
+  // scroll reveal + current nav link
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  var links=[].slice.call(document.querySelectorAll('.bar nav a'));
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(function(s){so.observe(s)});
+
+  // gallery + trailer
+  var stage=document.getElementById('stage'),imgs=stage.querySelectorAll('img'),play=document.getElementById('play'),
+      thumbs=[].slice.call(document.querySelectorAll('#thumbs button')),vid=null;
+  function show(i){
+    if(vid){vid.pause();vid.remove();vid=null}
+    imgs.forEach(function(im,k){im.classList.toggle('on',k===i)});
+    thumbs.forEach(function(t,k){t.classList.toggle('on',k===i)});
+    play.style.display=i===0?'':'none';
+  }
+  thumbs.forEach(function(t){t.addEventListener('click',function(){show(+t.dataset.i)})});
+  play.addEventListener('click',function(){
+    vid=document.createElement('video');vid.src='https://malformeddepths.com/assets/trailer2.mp4';
+    vid.controls=true;vid.playsInline=true;vid.autoplay=true;vid.style.zIndex=4;
+    stage.appendChild(vid);play.style.display='none';
+  });
+
+  if(reduce)return;
+
+  // logo and trailer tilt toward the pointer
+  function tilt(el,max){
+    el.addEventListener('pointermove',function(e){
+      var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform='rotateY('+(x*max)+'deg) rotateX('+(-y*max)+'deg)';
+    });
+    el.addEventListener('pointerleave',function(){el.style.transform=''});
+  }
+  tilt(document.getElementById('logo'),14);
+  if(matchMedia('(hover:hover)').matches)tilt(stage,5);
+
+  // embers drifting up, leaning away from the pointer; glow follows the pointer
+  var c=document.getElementById('embers'),x=c.getContext('2d'),W,H,D=Math.min(devicePixelRatio||1,2),P=[],mx=.5,my=.3;
+  var cols=['250,231,192','230,176,122','210,84,222','139,40,153','228,25,10'];
+  function size(){W=c.width=innerWidth*D;H=c.height=innerHeight*D}
+  function mk(y){return{x:Math.random()*W,y:y===undefined?Math.random()*H:y,r:(Math.random()*1.8+.6)*D,v:(Math.random()*.35+.12)*D,
+    s:Math.random()*6.28,c:cols[(Math.random()*cols.length)|0],a:Math.random()*.55+.25,z:Math.random()*.9+.1}}
+  size();addEventListener('resize',size);
+  var n=Math.min(90,Math.round(innerWidth/14));for(var i=0;i<n;i++)P.push(mk());
+  addEventListener('pointermove',function(e){mx=e.clientX/innerWidth;my=e.clientY/innerHeight;
+    sky.style.setProperty('--gx',(20+mx*40)+'%');sky.style.setProperty('--gy',(10+my*30)+'%')},{passive:true});
+  var run=true;document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(step)});
+  function step(t){
+    if(!run)return;
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){var p=P[i];
+      p.y-=p.v*(.6+p.z);p.x+=Math.sin(t/1400+p.s)*.3*D+(.5-mx)*.5*p.z*D;
+      if(p.y<-10)P[i]=mk(H+10);
+      var tw=.6+.4*Math.sin(t/600+p.s*3);
+      x.beginPath();x.fillStyle='rgba('+p.c+','+(p.a*tw)+')';x.shadowColor='rgba('+p.c+',.9)';x.shadowBlur=8*D*p.z;
+      x.arc(p.x,p.y,p.r*p.z+.4,0,6.28);x.fill();
+    }
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>
